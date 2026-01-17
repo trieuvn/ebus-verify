@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xác thực thành công - eBus</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .card { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 20px; 
+            max-width: 400px; 
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #4CAF50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+        .success-icon::after {
+            content: "✓";
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+        }
+        h1 { 
+            color: #333; 
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        p { 
+            color: #666; 
+            font-size: 16px;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+        .btn { 
+            background: linear-gradient(135deg, #E53935 0%, #C62828 100%);
+            color: white; 
+            padding: 16px 32px; 
+            border: none; 
+            border-radius: 12px; 
+            font-size: 18px; 
+            font-weight: 600;
+            text-decoration: none; 
+            display: inline-block;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(229, 57, 53, 0.4);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(229, 57, 53, 0.5);
+        }
+        .note {
+            margin-top: 24px;
+            color: #999;
+            font-size: 13px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #E53935;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="logo">🚌 eBus</div>
+        <div class="success-icon"></div>
+        <h1>Email đã xác thực!</h1>
+        <p>Tài khoản của bạn đã được kích hoạt thành công. Nhấn nút bên dưới để mở ứng dụng.</p>
+        <a href="com.example.project_bus://login-callback" class="btn">
+            Mở App eBus
+        </a>
+        <p class="note">
+            Nếu nút không hoạt động, hãy mở app eBus và đăng nhập với email đã đăng ký.
+        </p>
+    </div>
+</body>
+</html>
