@@ -3,96 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xác thực thành công - eBus</title>
+    <title>eBus Verification</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 20px;
-        }
-        .card { 
-            background: white; 
-            padding: 40px; 
-            border-radius: 20px; 
-            max-width: 400px; 
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-        }
-        .success-icon {
-            width: 80px;
-            height: 80px;
-            background: #4CAF50;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 24px;
-        }
-        .success-icon::after {
-            content: "✓";
-            color: white;
-            font-size: 40px;
-            font-weight: bold;
-        }
-        h1 { 
-            color: #333; 
-            font-size: 24px;
-            margin-bottom: 12px;
-        }
-        p { 
-            color: #666; 
-            font-size: 16px;
-            margin-bottom: 24px;
-            line-height: 1.5;
-        }
-        .btn { 
-            background: linear-gradient(135deg, #E53935 0%, #C62828 100%);
-            color: white; 
-            padding: 16px 32px; 
-            border: none; 
-            border-radius: 12px; 
-            font-size: 18px; 
-            font-weight: 600;
-            text-decoration: none; 
-            display: inline-block;
-            transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 4px 15px rgba(229, 57, 53, 0.4);
-        }
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(229, 57, 53, 0.5);
-        }
-        .note {
-            margin-top: 24px;
-            color: #999;
-            font-size: 13px;
-        }
-        .logo {
-            font-size: 28px;
-            font-weight: bold;
-            color: #E53935;
-            margin-bottom: 20px;
-        }
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f2f5; margin: 0; }
+        .card { background: white; padding: 2rem; border-radius: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; max-width: 400px; width: 90%; }
+        h1 { color: #10b981; margin-bottom: 1rem; }
+        p { color: #4b5563; margin-bottom: 2rem; }
+        .btn { display: inline-block; background-color: #ef4444; color: white; padding: 0.75rem 1.5rem; text-decoration: none; border-radius: 0.5rem; font-weight: bold; transition: background 0.3s; cursor: pointer; border: none; font-size: 1rem;}
+        .btn:hover { background-color: #dc2626; }
+        .error { color: #ef4444; display: none; margin-top: 1rem;}
     </style>
 </head>
 <body>
     <div class="card">
-        <div class="logo">🚌 eBus</div>
-        <div class="success-icon"></div>
-        <h1>Email đã xác thực!</h1>
-        <p>Tài khoản của bạn đã được kích hoạt thành công. Nhấn nút bên dưới để mở ứng dụng.</p>
-        <a href="com.example.project_bus://login-callback" class="btn">
+        <h1 id="statusTitle">Đang xử lý...</h1>
+        <p id="statusMsg">Vui lòng đợi trong giây lát.</p>
+        
+        <button id="openAppBtn" class="btn" onclick="openApp()" style="display: none;">
             Mở App eBus
-        </a>
-        <p class="note">
-            Nếu nút không hoạt động, hãy mở app eBus và đăng nhập với email đã đăng ký.
-        </p>
+        </button>
+
+        <p id="errorMsg" class="error"></p>
     </div>
+
+    <script>
+        // Cấu hình: Thay thế bằng scheme của app bạn
+        const APP_SCHEME_BASE = "com.example.project_bus://login-callback";
+
+        function openApp() {
+            // Lấy hash (#access_token=...) hoặc search params (?code=...)
+            const hash = window.location.hash;
+            const search = window.location.search;
+            
+            let finalUrl = APP_SCHEME_BASE;
+            
+            // Nối params và hash vào deep link để App nhận diện phiên đăng nhập
+            if (hash) finalUrl += hash;
+            if (search) finalUrl += search;
+
+            // Log để debug
+            console.log("Redirecting to:", finalUrl);
+
+            // Mở App
+            window.location.href = finalUrl;
+        }
+
+        window.onload = function() {
+            const params = new URLSearchParams(window.location.hash.substring(1) || window.location.search);
+            const error = params.get('error_description') || params.get('error');
+
+            if (error) {
+                // Trường hợp Link lỗi / Hết hạn
+                document.getElementById('statusTitle').innerText = "Liên kết không hợp lệ";
+                document.getElementById('statusTitle').style.color = "#ef4444";
+                document.getElementById('statusMsg').innerText = "Link xác thực đã hết hạn hoặc bị lỗi.";
+                document.getElementById('errorMsg').innerText = decodeURIComponent(error).replace(/\+/g, ' ');
+                document.getElementById('errorMsg').style.display = 'block';
+            } else {
+                // Trường hợp Thành công
+                document.getElementById('statusTitle').innerText = "Email đã xác thực! ✅";
+                document.getElementById('statusMsg').innerText = "Tài khoản của bạn đã kích hoạt thành công.";
+                document.getElementById('openAppBtn').style.display = 'inline-block';
+                
+                // Tự động mở App sau 1 giây
+                setTimeout(openApp, 1000);
+            }
+        };
+    </script>
 </body>
 </html>
